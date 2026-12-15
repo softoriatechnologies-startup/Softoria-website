@@ -27,6 +27,8 @@ const allowedOrigins = [
   'http://127.0.0.1:5173',
   'http://localhost:3000',
   'https://cheerful-chimera-830f66.netlify.app',
+  'https://softoria-tecchnologies.web.app',
+  'https://softoria-tecchnologies.firebaseapp.com',
   ...frontendUrls
 ];
 
