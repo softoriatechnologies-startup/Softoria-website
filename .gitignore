@@ -10,8 +10,12 @@ build/
 # Environment and sensitive keys
 .env
 .env.local
+.env.production
 .env.*.local
 *.env
+
+# Firebase cache
+.firebase/
 
 # Operating system files
 .DS_Store
