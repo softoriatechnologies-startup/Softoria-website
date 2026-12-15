@@ -1,9 +1,9 @@
 /**
  * Softoria Technologies - Stage 2 Route-Specific SEO Metadata Configuration
- * Production Domain: https://cheerful-chimera-830f66.netlify.app
+ * Production Domain: https://softoria-tecchnologies.web.app
  */
 
-export const SEO_BASE_URL = 'https://cheerful-chimera-830f66.netlify.app';
+export const SEO_BASE_URL = 'https://softoria-tecchnologies.web.app';
 
 export const ROUTE_SEO_METADATA = {
   '/': {
