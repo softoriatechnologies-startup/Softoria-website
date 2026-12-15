@@ -14,7 +14,7 @@ const app = express();
 // Security Middlewares
 app.use(helmet());
 
-// CORS Configuration — supports local development, verified Netlify production, and normalized FRONTEND_URL
+// CORS Configuration — supports local development, Firebase Hosting production, and normalized FRONTEND_URL
 const normalizeOrigin = (url) => (url ? url.trim().replace(/\/+$/, '') : '');
 
 const frontendUrls = (env.FRONTEND_URL || '')
@@ -26,7 +26,6 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:3000',
-  'https://cheerful-chimera-830f66.netlify.app',
   'https://softoria-tecchnologies.web.app',
   'https://softoria-tecchnologies.firebaseapp.com',
   ...frontendUrls

@@ -3,7 +3,7 @@
  */
 
 /**
- * Normalizes the API base URL to guarantee consistency across Netlify & local environments:
+ * Normalizes the API base URL to guarantee consistency across Firebase Hosting & local environments:
  * 1. Strips trailing slashes.
  * 2. Automatically appends '/api' if omitted (prevents 404s).
  * 3. Prevents duplicate '/api/api' paths.
