@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer';
 import AutoEnquiryPopup from './components/enquiry/AutoEnquiryPopup';
 import { useEnquiryPopup } from './hooks/useEnquiryPopup';
 import { enquiryService } from './services/enquiryService';
+import { authService } from './services/authService';
 import { ROUTE_SEO_METADATA, SEO_BASE_URL, normalizePathname } from './config/seoConfig';
 
 // Pages
@@ -177,7 +178,14 @@ function MainLayout() {
           
           {/* Admin Portal */}
           <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedAdminRoute>
+                <AdminDashboard />
+              </ProtectedAdminRoute>
+            }
+          />
 
           {/* Catch-all 404 */}
           <Route path="*" element={<NotFound />} />
@@ -201,6 +209,14 @@ function MainLayout() {
       )}
     </div>
   );
+}
+
+// Protected route wrapper for Admin Dashboard
+function ProtectedAdminRoute({ children }) {
+  if (!authService.isAuthenticated()) {
+    return <Navigate to="/admin/login" replace />;
+  }
+  return children;
 }
 
 export default function App() {
