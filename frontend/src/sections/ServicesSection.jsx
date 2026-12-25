@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { 
   Code2, 
   Globe, 
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_CONFIG } from '../config/companyConfig';
 import Badge from '../components/common/Badge';
+import Reveal from '../components/common/Reveal';
 
 const ICON_MAP = {
   Code2,
@@ -30,13 +31,89 @@ const ICON_MAP = {
 export default function ServicesSection({ onSelectService }) {
   const services = COMPANY_CONFIG.services;
   const totalServices = services.length;
+  const cardRefs = useRef([]);
+
+  // Smoothly scale back earlier sticky cards as the next card overlays on desktop
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = null;
+
+    const resetCards = () => {
+      cardRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.transform = '';
+        el.style.opacity = '';
+      });
+    };
+
+    const updateCards = () => {
+      rafId = null;
+      if (motionQuery.matches || window.innerWidth < 1024) {
+        resetCards();
+        return;
+      }
+
+      const stickyBase = 84; // 5.25rem
+
+      cardRefs.current.forEach((el, index) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+
+        // Only scale back once this card is pinned near its sticky top
+        if (rect.top > stickyBase + 4) {
+          el.style.transform = 'scale(1)';
+          el.style.opacity = '1';
+          return;
+        }
+
+        // Smoothly scale back and fade out the covered card as the immediate next card rises into view
+        const immediateNext = cardRefs.current[index + 1];
+        if (immediateNext) {
+          const immediateNextRect = immediateNext.getBoundingClientRect();
+          const distance = immediateNextRect.top - stickyBase;
+
+          // Fade from 1 -> 0 between 200px and 72px so by the time the next card
+          // is fully visible in a 640px+ viewport, the previous card is no longer exposed above it
+          const fadeProgress = Math.max(0, Math.min(1, (200 - distance) / 128));
+          const scale = 1 - fadeProgress * 0.06;
+          const opacity = 1 - fadeProgress;
+
+          el.style.transform = `scale(${scale.toFixed(4)})`;
+          el.style.opacity = `${opacity.toFixed(3)}`;
+          return;
+        }
+
+        el.style.transform = 'scale(1)';
+        el.style.opacity = '1';
+      });
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateCards);
+      }
+    };
+
+    updateCards();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    motionQuery.addEventListener('change', onScrollOrResize);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+      motionQuery.removeEventListener('change', onScrollOrResize);
+    };
+  }, [totalServices]);
 
   return (
     <section id="services" className="py-20 sm:py-28 bg-softoria-bgLight border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-14 sm:mb-20">
+        <Reveal className="max-w-3xl mx-auto text-center space-y-3 mb-14 sm:mb-20">
           <Badge variant="gold">Comprehensive Capabilities</Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-softoria-black tracking-tight">
             Tailored Engineering & Digital Services
@@ -44,10 +121,10 @@ export default function ServicesSection({ onSelectService }) {
           <p className="text-base sm:text-lg text-softoria-greyDark leading-relaxed font-normal">
             From specialized custom software to full-scale SaaS platforms, explore our complete suite of software engineering services built for performance, security, and long-term business scalability.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Vertically Stacked & Layered Sticky Overlapping Panels */}
-        <div className="relative max-w-6xl mx-auto [--sticky-base:4.5rem] [--sticky-offset:4px] sm:[--sticky-base:4.75rem] sm:[--sticky-offset:6px] lg:[--sticky-base:5.25rem] lg:[--sticky-offset:8px]">
+        {/* Vertically Stacked & Layered Sticky Overlapping Panels (sticky on desktop lg+, clean vertical flow on mobile/tablet) */}
+        <div className="relative max-w-6xl mx-auto pb-4 sm:pb-8 lg:pb-24 [--sticky-base:5.25rem]">
           {services.map((service, index) => {
             const formattedIndex = (index + 1).toString().padStart(2, '0');
             const formattedTotal = totalServices.toString().padStart(2, '0');
@@ -57,9 +134,12 @@ export default function ServicesSection({ onSelectService }) {
               <div
                 key={service.id}
                 id={`service-${service.id}`}
-                className="sticky w-full rounded-2xl sm:rounded-3xl bg-white border border-gray-200/90 shadow-[0_-8px_30px_rgba(0,0,0,0.06),0_16px_36px_rgba(0,0,0,0.08)] hover:border-softoria-gold/60 hover:shadow-gold-md p-4 sm:p-6 lg:p-8 mb-12 sm:mb-20 lg:mb-28 last:mb-0 flex flex-col justify-between group transition-shadow duration-300"
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                className="relative lg:sticky origin-top will-change-transform w-full lg:h-[490px] xl:h-[520px] rounded-2xl sm:rounded-3xl bg-white border border-gray-200/90 shadow-[0_10px_30px_rgba(0,0,0,0.06)] lg:shadow-[0_-8px_30px_rgba(0,0,0,0.06),0_16px_36px_rgba(0,0,0,0.08)] hover:border-softoria-gold/60 hover:shadow-gold-md p-5 sm:p-6 lg:p-7 xl:p-8 mb-6 sm:mb-8 lg:mb-24 last:mb-0 flex flex-col justify-between group transition-[box-shadow,border-color] duration-200"
                 style={{
-                  top: `calc(var(--sticky-base) + ${index} * var(--sticky-offset))`,
+                  top: 'var(--sticky-base)',
                   zIndex: 10 + index
                 }}
               >
@@ -91,14 +171,14 @@ export default function ServicesSection({ onSelectService }) {
                   {/* Left Column: Description, Features & Primary CTA (7 cols) */}
                   <div className="lg:col-span-7 flex flex-col justify-between space-y-3 sm:space-y-4">
                     <div className="space-y-1.5 sm:space-y-2">
-                      <h3 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-softoria-black tracking-tight group-hover:text-softoria-goldDark transition-colors">
+                      <h3 className="text-lg sm:text-2xl xl:text-3xl font-extrabold text-softoria-black tracking-tight group-hover:text-softoria-goldDark transition-colors">
                         {service.title}
                       </h3>
                       <p className="text-xs sm:text-sm lg:text-base text-softoria-greyDark leading-relaxed font-normal">
                         {service.shortDescription}
                       </p>
                       {service.fullDescription && (
-                        <p className="text-xs sm:text-sm text-softoria-greyLight leading-relaxed hidden sm:block">
+                        <p className="text-xs sm:text-sm text-softoria-greyLight leading-relaxed">
                           {service.fullDescription}
                         </p>
                       )}
@@ -122,7 +202,7 @@ export default function ServicesSection({ onSelectService }) {
                   </div>
 
                   {/* Right Column: Distinct Realistic Service Image (5 cols) */}
-                  <div className="lg:col-span-5 h-[160px] sm:h-[220px] lg:h-[280px] relative rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200/90 shadow-2xs group/img bg-softoria-black">
+                  <div className="lg:col-span-5 h-[160px] sm:h-[220px] lg:h-[250px] xl:h-[270px] relative rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200/90 shadow-2xs group/img bg-softoria-black">
                     <img
                       src={`/assets/services/service-${service.id}.jpg`}
                       alt={`${service.title} enterprise software architecture preview`}
@@ -142,17 +222,19 @@ export default function ServicesSection({ onSelectService }) {
                 </div>
 
                 {/* Card Action Footer with Existing Enquiry CTA */}
-                <div className="pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                <div className="pt-3.5 sm:pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => onSelectService && onSelectService(service.title)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-xl bg-softoria-black text-white hover:bg-softoria-gold hover:text-softoria-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-2xs hover:shadow-gold-sm cursor-pointer"
+                    aria-label={`Inquire about ${service.title}`}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-softoria-black text-white hover:bg-softoria-gold hover:text-softoria-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-2xs hover:shadow-gold-sm hover:-translate-y-0.5 motion-reduce:transform-none cursor-pointer whitespace-nowrap"
                   >
-                    <span>Inquire About {service.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-softoria-gold group-hover:text-softoria-black transition-transform duration-200 group-hover:translate-x-1" />
+                    <span className="sm:hidden">Inquire Now</span>
+                    <span className="hidden sm:inline">Inquire About {service.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-softoria-gold group-hover:text-softoria-black transition-transform duration-200 group-hover:translate-x-1" />
                   </button>
 
-                  <div className="flex items-center justify-end gap-1.5 text-xs text-softoria-greyLight font-mono">
+                  <div className="flex items-center justify-end gap-1.5 text-xs text-softoria-greyLight font-mono whitespace-nowrap shrink-0 self-end sm:self-auto">
                     <span>Service {formattedIndex} of {formattedTotal}</span>
                   </div>
                 </div>

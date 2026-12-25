@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import Badge from '../components/common/Badge';
 import TechLogo from '../components/common/TechLogo';
+import Reveal from '../components/common/Reveal';
 import { COMPANY_CONFIG } from '../config/companyConfig';
 
 export default function TechnologiesSection() {
@@ -43,15 +44,15 @@ export default function TechnologiesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-12 sm:mb-16">
+        <Reveal className="max-w-3xl mx-auto text-center space-y-4 mb-12 sm:mb-16">
           <Badge variant="gold">Modern Tech Stack</Badge>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-softoria-black tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-softoria-black tracking-tight">
             Our Technology Stack
           </h2>
           <p className="text-base sm:text-lg text-softoria-greyDark leading-relaxed">
             Technologies We Use to Build Digital Solutions
           </p>
-        </div>
+        </Reveal>
 
         {/* Category Navigation (Pill Filters) */}
         <div
@@ -94,12 +95,13 @@ export default function TechnologiesSection() {
         {/* Technology Cards Grid */}
         <div
           key={selectedCategory}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto transition-all duration-300"
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto"
         >
           {displayedTechnologies.map((tech, idx) => (
             <div
               key={`${tech.name}-${idx}`}
-              className="p-5 sm:p-6 bg-white rounded-2xl border border-gray-100/90 shadow-xs hover:border-softoria-gold/50 hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center text-center group min-h-[175px] sm:min-h-[195px]"
+              style={{ animationDelay: `${Math.min(idx * 35, 280)}ms` }}
+              className="animate-fade-up p-5 sm:p-6 bg-white rounded-3xl border border-gray-200/80 shadow-xs hover:border-softoria-gold/60 hover:shadow-premium hover:-translate-y-1 motion-reduce:hover:translate-y-0 transition-all duration-300 flex flex-col items-center justify-center text-center group min-h-[175px] sm:min-h-[195px]"
             >
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gray-50/80 border border-gray-100/80 flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-white group-hover:border-softoria-gold/30 group-hover:scale-105 transition-all duration-300">
                 <TechLogo logoKey={tech.logoKey} name={tech.name} className="w-8 h-8 sm:w-9 sm:h-9 object-contain" />

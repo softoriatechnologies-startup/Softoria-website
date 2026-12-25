@@ -39,10 +39,10 @@ export default function Footer() {
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-softoria-gold/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-softoria-greyMedium/40">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 sm:gap-10 lg:gap-12 pb-14 border-b border-softoria-greyMedium/40">
           
-          {/* Column 1: Brand Info (5 cols) */}
-          <div className="lg:col-span-5 space-y-5">
+          {/* Column 1: Brand Info (full width on mobile, 5 cols on desktop) */}
+          <div className="col-span-2 lg:col-span-5 space-y-5">
             <Link to="/" className="flex items-center gap-3 group select-none">
               <img
                 src={COMPANY_CONFIG.logos.emblem}
@@ -97,50 +97,51 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* Column 2: Quick Links (left col on mobile, 2 cols on desktop) */}
+          <div className="col-span-1 lg:col-span-2 space-y-4">
             <h4 className="text-xs font-bold tracking-widest text-white uppercase">
               Navigation
             </h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/" className="text-gray-400 hover:text-softoria-gold transition-colors flex items-center gap-1 group">
+                <Link to="/" className="text-gray-400 hover:text-softoria-gold transition-colors inline-flex items-center py-0.5 group">
                   <span>Home</span>
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-gray-400 hover:text-softoria-gold transition-colors flex items-center gap-1 group">
+                <Link to="/about" className="text-gray-400 hover:text-softoria-gold transition-colors inline-flex items-center py-0.5 group">
                   <span>About Us</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-gray-400 hover:text-softoria-gold transition-colors flex items-center gap-1 group">
+                <Link to="/services" className="text-gray-400 hover:text-softoria-gold transition-colors inline-flex items-center py-0.5 group">
                   <span>Services</span>
                 </Link>
               </li>
               <li>
-                <Link to="/technologies" className="text-gray-400 hover:text-softoria-gold transition-colors flex items-center gap-1 group">
+                <Link to="/technologies" className="text-gray-400 hover:text-softoria-gold transition-colors inline-flex items-center py-0.5 group">
                   <span>Technologies</span>
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-gray-400 hover:text-softoria-gold transition-colors flex items-center gap-1 group">
+                <Link to="/contact" className="text-gray-400 hover:text-softoria-gold transition-colors inline-flex items-center py-0.5 group">
                   <span>Contact</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Core Services (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
+          {/* Column 3: Core Services (right col on mobile, 3 cols on desktop) */}
+          <div className="col-span-1 lg:col-span-3 space-y-4">
             <h4 className="text-xs font-bold tracking-widest text-white uppercase">
               Core Services
             </h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {COMPANY_CONFIG.services.slice(0, 6).map((service) => (
                 <li key={service.id}>
                   <Link
                     to={`/services#${service.id}`}
-                    className="text-gray-400 hover:text-softoria-gold transition-colors line-clamp-1"
+                    className="text-gray-400 hover:text-softoria-gold transition-colors inline-block py-0.5 leading-snug"
                   >
                     {service.title}
                   </Link>
@@ -149,8 +150,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Contact & Office (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* Column 4: Contact & Office (full width on mobile, 2 cols on desktop) */}
+          <div className="col-span-2 lg:col-span-2 space-y-4">
             <h4 className="text-xs font-bold tracking-widest text-white uppercase">
               Inquiries
             </h4>

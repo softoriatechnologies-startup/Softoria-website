@@ -14,19 +14,19 @@ export default function Button({
   iconPosition = 'right',
   ...props
 }) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none tracking-wide';
+  const baseStyles = 'inline-flex items-center justify-center font-medium transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none tracking-wide motion-reduce:transition-colors';
 
   const sizeStyles = {
-    sm: 'text-xs px-3.5 py-2 gap-1.5',
-    md: 'text-sm px-5 py-2.5 gap-2',
+    sm: 'text-xs px-4 py-2 gap-1.5',
+    md: 'text-sm px-6 py-2.5 gap-2',
     lg: 'text-base px-7 py-3.5 gap-2.5 font-semibold'
   };
 
   const variantStyles = {
-    primary: 'bg-softoria-gold text-softoria-black hover:bg-softoria-goldLight font-semibold shadow-gold-sm hover:shadow-gold-md focus:ring-softoria-gold active:translate-y-0.5',
-    secondary: 'border border-softoria-gold text-softoria-black bg-transparent hover:bg-softoria-gold hover:text-softoria-black focus:ring-softoria-gold active:translate-y-0.5',
-    secondaryDark: 'border border-softoria-gold text-white bg-transparent hover:bg-softoria-gold hover:text-softoria-black focus:ring-softoria-gold active:translate-y-0.5',
-    dark: 'bg-softoria-black text-white hover:bg-softoria-greyDark border border-softoria-greyMedium focus:ring-softoria-black active:translate-y-0.5',
+    primary: 'bg-softoria-gold text-softoria-black hover:bg-softoria-goldLight font-semibold shadow-gold-sm hover:shadow-gold-md hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none focus:ring-softoria-gold',
+    secondary: 'border border-softoria-gold text-softoria-black bg-transparent hover:bg-softoria-gold hover:text-softoria-black hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none focus:ring-softoria-gold',
+    secondaryDark: 'border border-softoria-gold text-white bg-transparent hover:bg-softoria-gold hover:text-softoria-black hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none focus:ring-softoria-gold',
+    dark: 'bg-softoria-black text-white hover:bg-softoria-greyDark border border-softoria-greyMedium hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none focus:ring-softoria-black',
     ghost: 'text-softoria-black hover:text-softoria-gold hover:bg-gray-100 focus:ring-gray-300',
     danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500'
   };

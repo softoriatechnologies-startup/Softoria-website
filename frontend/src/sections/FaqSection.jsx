@@ -83,7 +83,7 @@ export const FAQ_DATA = [
     renderAnswer: () => (
       <div className="space-y-3">
         <p>
-          Our development lifecycle follows a disciplined, transparent six-stage engineering methodology:
+          Our development lifecycle follows a disciplined, transparent seven-stage engineering methodology:
         </p>
         <ol className="space-y-2 pt-1 text-xs sm:text-sm">
           <li className="flex items-start gap-2.5">
@@ -108,7 +108,11 @@ export const FAQ_DATA = [
           </li>
           <li className="flex items-start gap-2.5">
             <span className="font-mono font-bold text-softoria-gold shrink-0">06.</span>
-            <span><strong className="text-softoria-black font-semibold">Deployment & Handover:</strong> Launching to secure cloud hosting with continuous monitoring and documentation.</span>
+            <span><strong className="text-softoria-black font-semibold">Deployment:</strong> Launching to secure cloud hosting with automated CI/CD, domain SSL provisioning, and documentation.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="font-mono font-bold text-softoria-gold shrink-0">07.</span>
+            <span><strong className="text-softoria-black font-semibold">Maintenance &amp; Support:</strong> Providing ongoing health monitoring, security patch management, backups, and iterative enhancements.</span>
           </li>
         </ol>
       </div>
@@ -349,7 +353,7 @@ export default function FaqSection({ limit, onOpenPopup, className = '' }) {
               href="https://wa.me/919524049732"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-gray-300 text-sm font-semibold text-softoria-greyDark bg-white hover:bg-gray-50 hover:border-softoria-gold hover:text-softoria-black transition-colors duration-200"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 text-sm font-semibold text-softoria-greyDark bg-white hover:bg-gray-50 hover:border-softoria-gold hover:text-softoria-black hover:-translate-y-0.5 motion-reduce:transform-none transition-all duration-200"
             >
               <MessageCircle className="w-4 h-4 text-emerald-600" />
               <span>Chat on WhatsApp</span>

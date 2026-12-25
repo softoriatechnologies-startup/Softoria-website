@@ -1,6 +1,7 @@
 import React from 'react';
-import { Target, Users, Zap, Compass, CheckCircle2 } from 'lucide-react';
+import { Target, Users, Zap, Compass } from 'lucide-react';
 import Badge from '../components/common/Badge';
+import Reveal from '../components/common/Reveal';
 import { COMPANY_CONFIG } from '../config/companyConfig';
 
 export default function IntroSection() {
@@ -34,10 +35,10 @@ export default function IntroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           
           {/* Left Column: Editorial Company Overview (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <Badge variant="gold">About Softoria Technologies</Badge>
-              <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-softoria-black tracking-tight leading-[1.18]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-softoria-black tracking-[-0.02em] leading-[1.12]">
                 Building Digital Solutions That Make a Difference.
               </h2>
             </div>
@@ -47,8 +48,8 @@ export default function IntroSection() {
             </p>
 
             {/* Philosophy Highlight Box */}
-            <div className="p-6 rounded-2xl bg-gray-50 border border-gray-100 space-y-3 relative overflow-hidden">
-              <div className="w-1 h-full bg-softoria-gold absolute left-0 top-0 bottom-0" />
+            <div className="p-6 sm:p-7 rounded-3xl bg-gray-50 border border-gray-200/70 space-y-3 relative overflow-hidden">
+              <div className="w-1.5 h-full bg-gradient-to-b from-softoria-gold to-softoria-goldDark absolute left-0 top-0 bottom-0" />
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-softoria-gold">
                 <Compass className="w-4 h-4" />
                 <span>Our Engineering Philosophy</span>
@@ -60,16 +61,17 @@ export default function IntroSection() {
                 <span>{COMPANY_CONFIG.tagline}</span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: 3 Pillar Cards (7 cols) */}
           <div className="lg:col-span-7 space-y-5">
             {pillars.map((pillar, idx) => {
               const IconComponent = pillar.icon;
               return (
-                <div
+                <Reveal
                   key={idx}
-                  className="p-6 sm:p-7 rounded-2xl bg-gray-50/70 border border-gray-100 hover:border-softoria-gold/50 hover:bg-white hover:shadow-xs transition-all duration-300 flex flex-col sm:flex-row items-start gap-4 sm:gap-5 group"
+                  delay={idx * 90}
+                  className="p-6 sm:p-7 rounded-3xl bg-gray-50/70 border border-gray-200/70 hover:border-softoria-gold/50 hover:bg-white hover:shadow-premium hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all duration-300 flex flex-col sm:flex-row items-start gap-4 sm:gap-5 group"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200 ${
@@ -89,7 +91,7 @@ export default function IntroSection() {
                       {pillar.description}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>

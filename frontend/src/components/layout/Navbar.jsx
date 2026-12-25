@@ -37,101 +37,101 @@ export default function Navbar({ onStartProject }) {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-gray-100 py-3.5'
-          : 'bg-white/90 backdrop-blur-sm border-b border-gray-100/70 py-4 sm:py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+    <header className="fixed top-3 sm:top-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl sm:rounded-full transition-all duration-300 border ${
+          isScrolled
+            ? 'bg-white/95 backdrop-blur-xl shadow-[0_12px_36px_-10px_rgba(11,11,11,0.14)] border-gray-200/90 px-4 sm:px-6 py-2.5'
+            : 'bg-white/85 backdrop-blur-lg shadow-[0_8px_28px_-12px_rgba(11,11,11,0.10)] border-gray-200/70 px-4 sm:px-6 py-3'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-3">
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-3 focus:outline-none group select-none"
+            className="flex items-center gap-2.5 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-softoria-gold rounded-full pr-2 group select-none shrink-0"
             aria-label={`${COMPANY_CONFIG.name} Homepage`}
           >
             <img
               src={COMPANY_CONFIG.logos.emblem}
               alt={COMPANY_CONFIG.logos.alt}
-              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-9 sm:h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none"
             />
-            <div className="flex flex-col">
-              <span className="font-extrabold text-lg sm:text-xl tracking-wider text-softoria-black uppercase font-sans">
+            <div className="flex flex-col whitespace-nowrap">
+              <span className="font-extrabold text-base sm:text-lg tracking-wider text-softoria-black uppercase font-sans">
                 Softoria
               </span>
-              <span className="text-[10px] tracking-[0.25em] text-softoria-gold font-bold uppercase -mt-1">
+              <span className="text-[9px] sm:text-[10px] tracking-[0.25em] text-softoria-gold font-bold uppercase -mt-1">
                 Technologies
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5" aria-label="Main Navigation">
+          <nav
+            className="hidden lg:flex items-center gap-1 bg-gray-100/70 p-1 rounded-full border border-gray-200/60 shrink-0"
+            aria-label="Main Navigation"
+          >
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+                  className={`relative px-4 py-1.5 text-sm font-medium rounded-full whitespace-nowrap transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-softoria-gold ${
                     active
-                      ? 'text-softoria-black font-semibold bg-gray-50/90'
-                      : 'text-softoria-greyDark hover:text-softoria-black hover:bg-gray-50/70'
+                      ? 'bg-softoria-black text-white font-semibold shadow-xs'
+                      : 'text-softoria-greyDark hover:text-softoria-black hover:bg-white/80'
                   }`}
                 >
                   <span>{link.name}</span>
-                  {active && (
-                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-softoria-gold rounded-full" />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* Right Action Button */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Button
               variant="primary"
               size="md"
               onClick={onStartProject}
               icon={ArrowRight}
               iconPosition="right"
-              className="shadow-gold-sm hover:shadow-gold-md"
+              className="shadow-gold-sm hover:shadow-gold-md whitespace-nowrap"
             >
               Start a Project
             </Button>
           </div>
 
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile / Tablet Hamburger Toggle */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-softoria-black hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-softoria-gold transition-colors"
+              className="p-2 rounded-full text-softoria-black hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-softoria-gold transition-colors"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile / Tablet Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-gray-200 shadow-xl animate-in slide-in-from-top duration-200">
-          <div className="px-4 pt-3 pb-6 space-y-1">
+        <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-2xl overflow-hidden animate-fade-up">
+          <div className="px-4 pt-3 pb-5 space-y-1">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`block px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                  className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-colors ${
                     active
-                      ? 'bg-softoria-gold/10 text-softoria-black font-semibold border-l-4 border-softoria-gold'
+                      ? 'bg-softoria-black text-white font-semibold'
                       : 'text-softoria-greyDark hover:bg-gray-50 hover:text-softoria-black'
                   }`}
                 >

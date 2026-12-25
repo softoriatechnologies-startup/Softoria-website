@@ -120,7 +120,7 @@ export default function ContactSection({ initialService = '' }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
 
           {/* Left Column: Direct Company Contact Card (5 cols) */}
-          <div className="lg:col-span-5 bg-white p-8 rounded-2xl border border-gray-100 shadow-sm space-y-8">
+          <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-sm space-y-8">
             <div>
               <h3 className="text-xl font-bold text-softoria-black tracking-tight mb-2">
                 Get In Touch
@@ -241,12 +241,12 @@ export default function ContactSection({ initialService = '' }) {
             </div>
 
             <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 text-xs text-softoria-greyDark leading-relaxed">
-              <span className="font-bold text-softoria-black">Confidentiality Assured:</span> All client project briefs, source code discussions, and proprietary ideas are protected under mutual NDA standards.
+              <span className="font-bold text-softoria-black">Confidentiality &amp; NDA:</span> All client project briefs are treated as confidential, and mutual Non-Disclosure Agreements (NDAs) are available upon request prior to discussing sensitive business logic or proprietary codebases.
             </div>
           </div>
 
           {/* Right Column: Full Interactive Contact Form (7 cols) */}
-          <div className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-gray-100 shadow-sm">
+          <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-gray-200/80 shadow-sm">
             {submitSuccess ? (
               <div className="py-12 text-center space-y-4">
                 <div className="w-16 h-16 bg-softoria-gold/15 rounded-full flex items-center justify-center mx-auto text-softoria-gold">
