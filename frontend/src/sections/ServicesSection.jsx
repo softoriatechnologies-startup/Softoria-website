@@ -49,12 +49,12 @@ export default function ServicesSection({ onSelectService }) {
 
     const updateCards = () => {
       rafId = null;
-      if (motionQuery.matches || window.innerWidth < 1024) {
+      if (motionQuery.matches) {
         resetCards();
         return;
       }
 
-      const stickyBase = 84; // 5.25rem
+      const stickyBase = window.innerWidth >= 1024 ? 84 : 76; // 5.25rem on lg+, 4.75rem on mobile/tablet
 
       cardRefs.current.forEach((el, index) => {
         if (!el) return;
@@ -123,8 +123,8 @@ export default function ServicesSection({ onSelectService }) {
           </p>
         </Reveal>
 
-        {/* Vertically Stacked & Layered Sticky Overlapping Panels (sticky on desktop lg+, clean vertical flow on mobile/tablet) */}
-        <div className="relative max-w-6xl mx-auto pb-4 sm:pb-8 lg:pb-24 [--sticky-base:5.25rem]">
+        {/* Vertically Stacked & Layered Sticky Overlapping Panels across mobile, tablet, and desktop */}
+        <div className="relative max-w-6xl mx-auto pb-16 sm:pb-20 lg:pb-24 [--sticky-base:4.75rem] lg:[--sticky-base:5.25rem]">
           {services.map((service, index) => {
             const formattedIndex = (index + 1).toString().padStart(2, '0');
             const formattedTotal = totalServices.toString().padStart(2, '0');
@@ -137,7 +137,7 @@ export default function ServicesSection({ onSelectService }) {
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}
-                className="relative lg:sticky origin-top will-change-transform w-full lg:h-[490px] xl:h-[520px] rounded-2xl sm:rounded-3xl bg-white border border-gray-200/90 shadow-[0_10px_30px_rgba(0,0,0,0.06)] lg:shadow-[0_-8px_30px_rgba(0,0,0,0.06),0_16px_36px_rgba(0,0,0,0.08)] hover:border-softoria-gold/60 hover:shadow-gold-md p-5 sm:p-6 lg:p-7 xl:p-8 mb-6 sm:mb-8 lg:mb-24 last:mb-0 flex flex-col justify-between group transition-[box-shadow,border-color] duration-200"
+                className="sticky origin-top will-change-transform w-full h-[515px] sm:h-[545px] lg:h-[490px] xl:h-[520px] rounded-2xl sm:rounded-3xl bg-white border border-gray-200/90 shadow-[0_-8px_28px_rgba(0,0,0,0.06),0_14px_32px_rgba(0,0,0,0.08)] hover:border-softoria-gold/60 hover:shadow-gold-md p-4 sm:p-6 lg:p-7 xl:p-8 mb-14 sm:mb-20 lg:mb-24 last:mb-0 flex flex-col justify-between group transition-[box-shadow,border-color] duration-200"
                 style={{
                   top: 'var(--sticky-base)',
                   zIndex: 10 + index
@@ -185,24 +185,24 @@ export default function ServicesSection({ onSelectService }) {
                     </div>
 
                     {/* Feature Checkpoints with Arrow Links */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 pt-0.5">
+                    <div className="grid grid-cols-2 gap-1.5 sm:gap-2 pt-0.5">
                       {service.features.map((feat, fIdx) => (
                         <div 
                           key={fIdx} 
-                          className="flex items-center justify-between p-2 sm:p-2.5 rounded-lg sm:rounded-xl bg-gray-50/80 border border-gray-100 text-[11px] sm:text-xs font-semibold text-softoria-black hover:border-softoria-gold/50 transition-colors"
+                          className="flex items-center justify-between p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-gray-50/80 border border-gray-100 text-[10px] sm:text-xs font-semibold text-softoria-black hover:border-softoria-gold/50 transition-colors"
                         >
-                          <div className="flex items-center gap-2 truncate">
+                          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                             <span className="w-1.5 h-1.5 rounded-full bg-softoria-gold shrink-0" />
                             <span className="truncate">{feat}</span>
                           </div>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-softoria-gold shrink-0 ml-1" />
+                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-softoria-gold shrink-0 ml-1" />
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Right Column: Distinct Realistic Service Image (5 cols) */}
-                  <div className="lg:col-span-5 h-[160px] sm:h-[220px] lg:h-[250px] xl:h-[270px] relative rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200/90 shadow-2xs group/img bg-softoria-black">
+                  <div className="lg:col-span-5 h-[120px] sm:h-[190px] lg:h-[250px] xl:h-[270px] relative rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200/90 shadow-2xs group/img bg-softoria-black">
                     <img
                       src={`/assets/services/service-${service.id}.jpg`}
                       alt={`${service.title} enterprise software architecture preview`}
