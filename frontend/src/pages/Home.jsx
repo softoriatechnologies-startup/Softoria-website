@@ -5,6 +5,7 @@ import ServicesSection from '../sections/ServicesSection';
 import WhyChooseUsSection from '../sections/WhyChooseUsSection';
 import TechnologiesSection from '../sections/TechnologiesSection';
 import ProcessSection from '../sections/ProcessSection';
+import CoursesSection from '../sections/CoursesSection';
 import FaqSection from '../sections/FaqSection';
 import CtaBannerSection from '../sections/CtaBannerSection';
 import ContactSection from '../sections/ContactSection';
@@ -53,6 +54,8 @@ export default function Home({ onOpenPopup }) {
       <TechnologiesSection />
       
       <ProcessSection />
+      
+      <CoursesSection />
       
       <FaqSection 
         limit={6} 
